@@ -89,6 +89,9 @@ detectarPisoLimon=function(){
     let componente;
     componente=document.getElementById("txtVida");
     componente.textContent=vida;
+    if(vida<=0){
+        alert("GAME OVER");
+    }
     }
 }
 
