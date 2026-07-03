@@ -3,13 +3,6 @@ let ctx;
 canvas=document.getElementById("areaJuego");
 ctx=canvas.getContext("2d");
 
-iniciar=function(){
-    setInterval(bajarLimon,velocidaCaidaLimon);//primerParametro: funcion, segundoParametro: tiempo en ms
-    dibujarSuelo();
-    dibujarPersonaje();
-    aparecerLimon();
-}
-
 const ALTURA_SUELO=50;
 const ALTURA_PERSONAJE=60;
 const ANCHO_PERSONAJE=40;
@@ -22,7 +15,16 @@ let limonX=canvas.width/2;
 let limonY=0;
 let puntaje=0;
 let vida=3;
-let velocidaCaidaLimon=250;
+let velocidaCaidaLimon=200;
+let intervalo;
+let velocidadPersonaje=20;
+
+iniciar=function(){
+    dibujarSuelo();
+    dibujarPersonaje();
+    aparecerLimon();
+    intervalo=setInterval(bajarLimon,velocidaCaidaLimon);
+}
 
 dibujarSuelo=function(){
     ctx.fillStyle="green"
@@ -33,8 +35,6 @@ dibujarPersonaje=function(){
     ctx.fillStyle="#00DBFC"
     ctx.fillRect(personajeX,personajeY,ANCHO_PERSONAJE,ALTURA_PERSONAJE);
 }
-
-let velocidadPersonaje=20;
 
 moverIzquierda=function(){
     personajeX=personajeX-velocidadPersonaje;
@@ -74,24 +74,44 @@ detectarAtrapado=function(){
         limonX<=personajeX+ANCHO_PERSONAJE &&
         limonY+ALTURA_LIMON>=personajeY && 
         limonY<=personajeY+ALTURA_PERSONAJE){
+
         aparecerLimon();
         puntaje=puntaje+1;
+
         let componente;
         componente=document.getElementById("txtPuntaje");
         componente.textContent=puntaje;
-        }    
+
+        if(puntaje==3){
+            velocidaCaidaLimon=150;
+            clearInterval(intervalo);
+            intervalo=setInterval(bajarLimon,velocidaCaidaLimon);
+        }
+
+        if(puntaje==6){
+            velocidaCaidaLimon=100;
+            clearInterval(intervalo);
+            intervalo=setInterval(bajarLimon,velocidaCaidaLimon);
+        }
+
+        if(puntaje==10){
+            alert("TIENES LOS LIMONES, AHORA TE FALTA SAL Y TEQUILA");
+            clearInterval(intervalo);
+        }
+    }
 }
 
 detectarPisoLimon=function(){
     if(limonY+ALTURA_LIMON==canvas.height-ALTURA_SUELO){
-    aparecerLimon();
-    vida=vida-1;
-    let componente;
-    componente=document.getElementById("txtVida");
-    componente.textContent=vida;
-    if(vida<=0){
-        alert("GAME OVER");
-    }
+        aparecerLimon();
+        vida=vida-1;
+        let componente;
+        componente=document.getElementById("txtVida");
+        componente.textContent=vida;
+        if(vida<=0){
+            alert("GAME OVER");
+            clearInterval(intervalo);
+        }
     }
 }
 
