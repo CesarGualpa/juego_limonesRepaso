@@ -120,3 +120,7 @@ aparecerLimon=function(){
     limonY=0;
     actualizarPantalla();
 }
+
+function saludar(){
+    alert("Hola, desde la funcion.")
+}
